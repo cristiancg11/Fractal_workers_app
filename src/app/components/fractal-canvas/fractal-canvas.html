@@ -1,0 +1,13 @@
+<div class="fractal-container">
+  <canvas #canvasRef [width]="width" [height]="height"></canvas>
+  @if (isLoading) {
+    <p>Calculando...</p>
+  } @else {
+    <p>Tiempo: {{ lastTimeMs.toFixed(1) }} ms</p>
+  }
+  <div class="buttons">
+    <button (click)="renderWithoutWorker()">Sin Worker (bloquea UI)</button>
+    <button (click)="renderWithOneWorker()">1 Worker</button>
+    <button (click)="renderWithPool()">Pool de 4 Workers</button>
+  </div>
+</div>
